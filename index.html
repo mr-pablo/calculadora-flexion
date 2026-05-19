@@ -3,20 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora de Flexión — FIRMAMENTUM Engineering</title>
+<title>Calculadora de Flexión Avanzada — FIRMAMENTUM Engineering</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    /* Identidad FIRMAMENTUM */
     --bg:       #0d1110;
     --surface:  #151c1a;
     --border:   #2a3b36;
     --text:     #e8eaf0;
     --muted:    #8b9b96;
-    --copper:   #B87333; /* Cobre Metálico */
-    --green:    #228B22; /* Verde Bosque */
-    
+    --copper:   #B87333; /* Identidad Firmamentum */
+    --green:    #228B22; /* Identidad Firmamentum */
     --warn:     #f59e0b;
     --danger:   #ef4444;
     --mono:     'Share Tech Mono', monospace; /* Estilo TI-NSPIRE */
@@ -24,493 +22,508 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.6;
-    min-height: 100vh;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 14px;
+    line-height: 1.6; min-height: 100vh;
   }
-
-  /* ── GRID BACKGROUND ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(184,115,51,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(184,115,51,.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
-
-  /* ── HEADER ── */
-  header {
-    padding: 48px 0 32px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 40px;
-  }
-  .header-tag {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--copper);
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  header h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    font-weight: 700;
-    line-height: 1.1;
-    color: #fff;
-  }
-  header h1 em {
-    font-style: normal;
-    color: var(--copper);
-  }
-
-  .norma-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 16px;
-    padding: 6px 14px;
-    background: rgba(34,139,34,0.1);
-    border: 1px solid var(--green);
-    border-radius: 4px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text);
-  }
-  .norma-badge span { color: var(--green); font-weight: bold; }
-
-  /* ── LAYOUT ── */
-  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  @media(max-width:640px){ .layout { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-  }
-  .card-title {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--copper);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* ── FORM ── */
-  .field { margin-bottom: 16px; }
-  .field label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .field label strong { color: var(--text); font-weight: 500; }
-  .field label .unit { font-family: var(--mono); color: var(--copper); }
   
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(184,115,51,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(184,115,51,.05) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  header { border-bottom: 1px solid var(--border); margin-bottom: 30px; padding-bottom: 20px; }
+  header h1 { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.1; }
+  header h1 em { font-style: normal; color: var(--copper); }
+  .header-tag { font-family: var(--mono); font-size: 13px; color: var(--copper); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+  .layout { display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start; }
+  @media(max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 24px;}
+  .card-title { font-family: var(--mono); font-size: 15px; color: var(--copper); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+  .field { margin-bottom: 12px; }
+  .field label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .field label strong { color: var(--text); font-weight: 500; }
   .field input, .field select {
-    width: 100%;
-    padding: 10px 14px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 16px;
-    outline: none;
-    transition: border-color .15s;
+    width: 100%; padding: 8px 12px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 4px; color: var(--text); font-family: var(--mono); font-size: 15px; outline: none;
   }
   .field input:focus, .field select:focus { border-color: var(--copper); }
-
-  .bar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
 
   .btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 16px;
-    background: var(--copper);
-    color: #000;
-    font-family: var(--mono);
-    font-size: 15px;
-    font-weight: bold;
-    text-transform: uppercase;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: opacity .15s;
+    width: 100%; padding: 12px; background: var(--copper); color: #000;
+    font-family: var(--mono); font-size: 14px; font-weight: bold; text-transform: uppercase;
+    border: none; border-radius: 4px; cursor: pointer; transition: opacity 0.2s;
   }
-  .btn:hover { opacity: .9; }
+  .btn:hover { opacity: 0.9; }
+  .btn-small { padding: 8px 12px; background: var(--green); border-radius: 4px; color: #fff; border: none; cursor: pointer; font-family: var(--mono); }
+  .btn-remove { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 2px 6px; border-radius: 4px; cursor: pointer; font-family: var(--mono); font-size: 12px;}
 
-  /* ── DIAGRAMA SVG ── */
-  .section-diagram { width: 100%; max-width: 220px; margin: 0 auto 20px; display: block; }
+  .bar-list { margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px; font-family: var(--mono); font-size: 13px; min-height: 40px;}
+  .bar-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  .bar-item:last-child { border-bottom: none; }
 
-  /* ── RESULTADOS ── */
-  #results { display: none; }
-  #results.visible { display: block; }
+  .svg-container { width: 100%; text-align: center; background: #080a09; border: 1px solid var(--border); border-radius: 8px; padding: 20px; overflow: hidden; }
+  svg { max-height: 400px; width: 100%; }
 
-  .result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
-  @media(max-width:500px){ .result-grid { grid-template-columns: 1fr 1fr; } }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .metric { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; text-align: center; }
+  .metric .m-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-family: var(--mono); }
+  .metric .m-val { font-family: var(--mono); font-size: 20px; font-weight: bold; color: var(--copper); }
+  .metric .m-unit { font-size: 11px; color: var(--muted); }
 
-  .metric {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 16px 10px;
-    text-align: center;
-  }
-  .metric .m-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-family: var(--mono); }
-  .metric .m-val { font-family: var(--mono); font-size: 24px; font-weight: bold; }
-  .metric .m-unit { font-size: 12px; color: var(--muted); }
-  .metric.ok   .m-val { color: var(--green); }
-  .metric.warn .m-val { color: var(--warn); }
-  .metric.bad  .m-val { color: var(--danger); }
-  .metric.neutral .m-val { color: var(--copper); }
+  .alert { padding: 12px; border-radius: 4px; font-family: var(--mono); font-size: 12px; margin-bottom: 16px; border-left: 4px solid; }
+  .alert-danger { background: rgba(239,68,68,.1); color: var(--danger); border-color: var(--danger); }
+  .alert-success { background: rgba(34,139,34,.1); color: var(--green); border-color: var(--green); }
 
-  .alert-box {
-    padding: 14px 18px;
-    border-radius: 6px;
-    font-family: var(--mono);
-    font-size: 13px;
-    margin-bottom: 24px;
-    line-height: 1.5;
-    border-left: 4px solid;
-    display: none;
-  }
-
-  .mem-block {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 18px;
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--muted);
-  }
-  .mem-block .mem-line { display: flex; justify-content: space-between; gap: 16px; }
-  .mem-block .mem-line span:last-child { color: var(--text); }
-  .mem-block .mem-sep { border: none; border-top: 1px dashed var(--border); margin: 8px 0; }
-
-  .chart-wrap {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 20px;
-  }
-
-  .instruccion {
-    background: rgba(184,115,51,0.08);
-    border: 1px solid var(--copper);
-    padding: 20px;
-    margin-bottom: 32px;
-    border-radius: 6px;
-  }
-  .instruccion h3 { font-family: var(--mono); font-size: 18px; color: var(--copper); margin-bottom: 8px; }
+  .mem-block { background: var(--bg); border: 1px solid var(--border); padding: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .mem-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .mem-line span:last-child { color: var(--text); }
+  .mem-sep { border-bottom: 1px dashed var(--border); margin: 8px 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="header-tag">FIRMAMENTUM Engineering · UMSS FCyT</div>
-    <h1>Calculadora de <em>Flexión ACI</em></h1>
-    <p>Simulador de sección rectangular con cálculo dinámico de $\phi$ y separación de barras.</p>
-    <div class="norma-badge">Norma: <span>ACI 318-19 / NB 1225001</span></div>
+    <div class="header-tag">FIRMAMENTUM Engineering</div>
+    <h1>Análisis Avanzado <em>Multicapa</em></h1>
+    <p style="color:var(--muted); font-size:14px; margin-top:8px;">Motor de cálculo con bisección iterativa. Dibuja dinámicamente las capas de acero verificando la separación libre mínima (ACI 318 / NB 1225001).</p>
   </header>
 
-  <div class="instruccion">
-    <h3>[ ACTIVIDAD DE CLASE ]</h3>
-    <p style="color: var(--text)">Introduce los datos de la viga y la cantidad de barras asignadas. Verifica que cumplan la separación mínima de 2.5 cm. Copia tu momento nominal resistente $\phi M_n$ y compártelo en el Excel grupal.</p>
-  </div>
-
-  <div class="layout" style="margin-bottom:28px;">
+  <div class="layout">
     
-    <div class="card">
-      <div class="card-title">01 — Variables Físicas</div>
+    <div>
+      <div class="card">
+        <div class="card-title">1. Geometría y Materiales</div>
+        <div class="grid-2">
+          <div class="field"><label><strong>f'c</strong> <span class="unit">kg/cm²</span></label><input type="number" id="fc" value="210"></div>
+          <div class="field"><label><strong>fy</strong> <span class="unit">kg/cm²</span></label><input type="number" id="fy" value="4200"></div>
+          <div class="field"><label><strong>Base (b)</strong> <span class="unit">cm</span></label><input type="number" id="b" value="30"></div>
+          <div class="field"><label><strong>Altura (h)</strong> <span class="unit">cm</span></label><input type="number" id="h" value="50"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label><strong>Recubr. Libre</strong> <span class="unit">cm</span></label><input type="number" id="rec" value="3" step="0.5"></div>
+          <div class="field">
+            <label><strong>Estribo</strong> <span class="unit">mm</span></label>
+            <select id="estribo">
+              <option value="0.6">Ø 6 mm</option>
+              <option value="0.8" selected>Ø 8 mm</option>
+              <option value="1.0">Ø 10 mm</option>
+              <option value="1.2">Ø 12 mm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Acero de Montaje (Compresión)</div>
+        <div class="grid-3">
+          <div class="field"><label>Cant.</label><input type="number" id="qty-top" value="2" min="1"></div>
+          <div class="field">
+            <label>Diám.</label>
+            <select id="diam-top">
+              <option value="1.0">10mm</option>
+              <option value="1.2" selected>12mm</option>
+              <option value="1.6">16mm</option>
+              <option value="2.0">20mm</option>
+            </select>
+          </div>
+          <div class="field"><button class="btn-small" onclick="addBar('top')">Añadir</button></div>
+        </div>
+        <div class="bar-list" id="list-top"></div>
+        <div id="alert-montaje" class="alert alert-danger" style="display:none; margin-top:10px;">⚠ El acero de montaje es menor a la cuantía mínima.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Acero Principal (Tracción)</div>
+        <div class="grid-3">
+          <div class="field"><label>Cant.</label><input type="number" id="qty-bot" value="3" min="1"></div>
+          <div class="field">
+            <label>Diám.</label>
+            <select id="diam-bot">
+              <option value="1.0">10mm</option>
+              <option value="1.2">12mm</option>
+              <option value="1.6">16mm</option>
+              <option value="2.0" selected>20mm</option>
+              <option value="2.5">25mm</option>
+            </select>
+          </div>
+          <div class="field"><button class="btn-small" onclick="addBar('bot')">Añadir</button></div>
+        </div>
+        <div class="bar-list" id="list-bot"></div>
+        <div id="alert-capas" class="alert alert-danger" style="display:none; margin-top:10px;">⚠ Las barras se han distribuido en múltiples capas.</div>
+      </div>
       
-      <svg class="section-diagram" id="svg-viga" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="30" y="20" width="120" height="160" fill="transparent" stroke="var(--border)" stroke-width="2"/>
-        <rect x="30" y="20" width="120" height="40" fill="var(--green)" opacity="0.2"/>
-        <text x="90" y="208" text-anchor="middle" fill="var(--copper)" font-family="Share Tech Mono" font-size="12">b</text>
-        <line x1="30" y1="192" x2="150" y2="192" stroke="var(--copper)" stroke-width="1"/>
-        
-        <text x="12" y="105" text-anchor="middle" fill="var(--muted)" font-family="Share Tech Mono" font-size="12" transform="rotate(-90,12,105)">h</text>
-        <line x1="20" y1="20" x2="20" y2="180" stroke="var(--muted)" stroke-width="1"/>
-
-        <g id="svg-barras"></g>
-        
-        <text x="168" y="105" text-anchor="middle" fill="var(--copper)" font-family="Share Tech Mono" font-size="12" transform="rotate(-90,168,105)">d</text>
-        <line id="svg-line-d" x1="155" y1="20" x2="155" y2="160" stroke="var(--copper)" stroke-dasharray="4 2" stroke-width="1"/>
-      </svg>
-
-      <div class="bar-grid">
-        <div class="field">
-          <label><strong>f'c</strong><span class="unit">kg/cm²</span></label>
-          <input type="number" id="fc" value="210">
-        </div>
-        <div class="field">
-          <label><strong>fy</strong><span class="unit">kg/cm²</span></label>
-          <input type="number" id="fy" value="4200">
-        </div>
-        <div class="field">
-          <label><strong>Ancho (b)</strong><span class="unit">cm</span></label>
-          <input type="number" id="b" value="30">
-        </div>
-        <div class="field">
-          <label><strong>Altura (h)</strong><span class="unit">cm</span></label>
-          <input type="number" id="h" value="50">
-        </div>
-      </div>
-      <div class="field">
-        <label><strong>Recubrimiento libre (al estribo)</strong><span class="unit">cm</span></label>
-        <input type="number" id="rec" value="3" step="0.5">
-        <span style="font-size:11px; color:var(--muted)">*Se asume estribo de Ø8mm para el cálculo del centroide.</span>
-      </div>
+      <button class="btn" onclick="ejecutarCalculo()">Analizar Sección ⟶</button>
     </div>
 
-    <div class="card">
-      <div class="card-title">02 — Detalle de Armadura</div>
-      <div class="bar-grid">
-        <div class="field">
-          <label><strong>Cant. Barras</strong></label>
-          <input type="number" id="n-barras" value="3" min="1" max="15">
+    <div>
+      <div class="svg-container" id="svg-wrap">
+        <svg id="svg-viga" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="card" style="margin-top:24px; display:none;" id="panel-resultados">
+        <div class="card-title">Resultados del Análisis (ACI 318)</div>
+        
+        <div class="result-grid">
+          <div class="metric"><div class="m-label">φMn Resistente</div><div class="m-val" id="res-phimn">-</div><div class="m-unit">ton·m</div></div>
+          <div class="metric"><div class="m-label">Factor φ</div><div class="m-val" id="res-phi">-</div><div class="m-unit">Adimensional</div></div>
+          <div class="metric"><div class="m-label">Canto útil (d)</div><div class="m-val" id="res-d" style="color:var(--text)">-</div><div class="m-unit">cm</div></div>
+          <div class="metric"><div class="m-label">Canto extremo (dt)</div><div class="m-val" id="res-dt" style="color:var(--text)">-</div><div class="m-unit">cm</div></div>
+          <div class="metric"><div class="m-label">Eje Neutro (c)</div><div class="m-val" id="res-c" style="color:var(--text)">-</div><div class="m-unit">cm</div></div>
+          <div class="metric"><div class="m-label">Deformación ε_t</div><div class="m-val" id="res-et" style="color:var(--green)">-</div><div class="m-unit">Adimensional</div></div>
         </div>
-        <div class="field">
-          <label><strong>Diámetro</strong></label>
-          <select id="diam-barras">
-            <option value="0.6">Ø 6 mm</option>
-            <option value="0.8">Ø 8 mm</option>
-            <option value="1.0">Ø 10 mm</option>
-            <option value="1.2">Ø 12 mm</option>
-            <option value="1.6" selected>Ø 16 mm</option>
-            <option value="2.0">Ø 20 mm</option>
-            <option value="2.5">Ø 25 mm</option>
-          </select>
+
+        <div class="mem-block">
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">1. Cuantías y Límites Normativos</span><span></span></div>
+          <div class="mem-sep"></div>
+          <div class="mem-line"><span>Área Tracción (As)</span><strong id="mem-as"></strong></div>
+          <div class="mem-line"><span>Área Compresión (As')</span><strong id="mem-as-prime"></strong></div>
+          <div class="mem-line"><span>Acero Mínimo (As_min)</span><span id="mem-asmin"></span></div>
+          <div class="mem-line"><span>Acero Máximo Ductilidad (As_max para εt=0.004)</span><span id="mem-asmax"></span></div>
+          <br>
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">2. Cálculo Iterativo de Bisección</span><span></span></div>
+          <div class="mem-sep"></div>
+          <div class="mem-line"><span>Profundidad Bloque Compresión (a = β₁·c)</span><span id="mem-a"></span></div>
+          <div class="mem-line"><span>Deformación Acero Tracción (ε_s)</span><span id="mem-es"></span></div>
+          <div class="mem-line"><span>Deformación Acero Compresión (ε_s')</span><span id="mem-es-prime"></span></div>
+          <div class="mem-line"><span>Tensión Acero Compresión (f's)</span><span id="mem-fs-prime"></span></div>
+          <br>
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">3. Determinación de φ</span><span></span></div>
+          <div class="mem-sep"></div>
+          <div class="mem-line"><span>Canto a capa extrema en tracción (d_t)</span><span id="mem-dt"></span></div>
+          <div class="mem-line"><span>Deformación capa extrema (ε_t = 0.003·(d_t - c)/c)</span><span id="mem-et-calc"></span></div>
+          <div class="mem-line"><span>Estado de la sección</span><strong id="mem-estado" style="color:var(--green)"></strong></div>
         </div>
+
+        <div class="card-title" style="margin-top:30px;">Curva Teórica φMn vs As (Con Bisección)</div>
+        <canvas id="grafica" height="200"></canvas>
       </div>
 
-      <div id="info-acero" style="background: rgba(184,115,51,0.1); padding: 12px; font-family: var(--mono); font-size: 14px; border: 1px dashed var(--copper); margin-bottom: 16px;">
-        As provisto: <strong id="lbl-as-provisto" style="color:var(--copper)">0.00</strong> cm²<br>
-        Sep. libre: <strong id="lbl-sep" style="color:var(--text)">0.00</strong> cm
-      </div>
-
-      <div id="alerta-sep" class="alert-box" style="background: rgba(239,68,68,0.1); border-color: var(--danger); color: var(--danger);">
-        ⚠ <strong>Error constructivo:</strong> La separación libre entre barras es menor a 2.5 cm. Aumente la base o el diámetro del acero.
-      </div>
-
-      <button class="btn" onclick="ejecutarCalculo()">Analizar Sección</button>
     </div>
   </div>
-
-  <div id="results">
-    <div class="card" style="margin-bottom:24px;">
-      <div class="card-title">03 — Análisis Dinámico ACI 318</div>
-      
-      <div class="result-grid">
-        <div class="metric neutral">
-          <div class="m-label">φMn Resistente</div>
-          <div class="m-val" id="res-phimn">-</div>
-          <div class="m-unit">ton·m</div>
-        </div>
-        <div class="metric neutral">
-          <div class="m-label">Factor φ</div>
-          <div class="m-val" id="res-phi">-</div>
-          <div class="m-unit">Dúctil/Transición</div>
-        </div>
-        <div class="metric neutral">
-          <div class="m-label">Peralte efectivo (d)</div>
-          <div class="m-val" id="res-d">-</div>
-          <div class="m-unit">cm</div>
-        </div>
-        <div class="metric ok">
-          <div class="m-label">Deformación ε_t</div>
-          <div class="m-val" id="res-et">-</div>
-          <div class="m-unit">‰</div>
-        </div>
-        <div class="metric neutral">
-          <div class="m-label">Prof. Eje Neutro (c)</div>
-          <div class="m-val" id="res-c">-</div>
-          <div class="m-unit">cm</div>
-        </div>
-        <div class="metric neutral">
-          <div class="m-label">Cuantía provista ρ</div>
-          <div class="m-val" id="res-rho">-</div>
-          <div class="m-unit">%</div>
-        </div>
-      </div>
-
-      <div class="mem-block">
-        <div class="mem-line"><span style="color:var(--copper)">Desarrollo del Factor de Reducción (φ)</span><span></span></div>
-        <div class="mem-sep"></div>
-        <div class="mem-line"><span>As calculado (n × π×db²/4)</span><span id="mem-as"></span></div>
-        <div class="mem-line"><span>d (h - rec - Øestribo - db/2)</span><span id="mem-d"></span></div>
-        <div class="mem-line"><span>a (As·fy / 0.85·f'c·b)</span><span id="mem-a"></span></div>
-        <div class="mem-line"><span>c (a / β₁)</span><span id="mem-c"></span></div>
-        <div class="mem-line"><span>ε_t (0.003 × (d_t - c) / c)</span><span id="mem-et"></span></div>
-        <div class="mem-line"><span style="color:var(--copper)">φ asignado según ε_t (ACI 318-19)</span><span id="mem-phi" style="font-weight:bold;"></span></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:24px;">
-      <div class="card-title">04 — Curva Teórica φMn vs As</div>
-      <div class="chart-wrap"><canvas id="grafica" height="250"></canvas></div>
-    </div>
-  </div>
-
 </div>
 
 <script>
+  // ESTADO GLOBAL
+  let barsTop = []; // [{diam: 1.2, qty: 2}]
+  let barsBot = [];
   let chartInstance = null;
 
-  function actualizarVisual() {
-    const b = parseFloat(document.getElementById('b').value) || 30;
-    const h = parseFloat(document.getElementById('h').value) || 50;
-    const rec = parseFloat(document.getElementById('rec').value) || 3;
-    const n = parseInt(document.getElementById('n-barras').value) || 0;
-    const db = parseFloat(document.getElementById('diam-barras').value) || 0;
-    
-    const As = n * (Math.PI * Math.pow(db, 2) / 4);
-    document.getElementById('lbl-as-provisto').textContent = As.toFixed(2);
-
-    // Separación libre
-    const d_estribo = 0.8; 
-    const b_libre = b - (2 * rec) - (2 * d_estribo);
-    const espacio_barras = b_libre - (n * db);
-    const sep = n > 1 ? espacio_barras / (n - 1) : b_libre;
-    
-    document.getElementById('lbl-sep').textContent = sep.toFixed(2);
-    
-    const alerta = document.getElementById('alerta-sep');
-    if(n > 1 && sep < 2.5) {
-      alerta.style.display = 'block';
-      document.getElementById('lbl-sep').style.color = 'var(--danger)';
-    } else {
-      alerta.style.display = 'none';
-      document.getElementById('lbl-sep').style.color = 'var(--green)';
-    }
-
-    // Dibujar SVG Dinámico
-    const svgBarras = document.getElementById('svg-barras');
-    svgBarras.innerHTML = '';
-    
-    if(n > 0 && n <= 15) {
-      const scaleX = 120 / b; // ancho dibujado es 120
-      const recX = (rec + d_estribo) * scaleX;
-      const stepX = (120 - 2*recX) / (n===1 ? 1 : n-1);
-      
-      const d_real = h - rec - d_estribo - (db/2);
-      const y_bar = 20 + (d_real * (160/h)); // mapeo en Y (altura dibujada 160)
-
-      for(let i=0; i<n; i++) {
-        let cx = 30 + recX + (i * stepX);
-        if(n===1) cx = 30 + 60; // centro
-        
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', cx);
-        circle.setAttribute('cy', y_bar);
-        circle.setAttribute('r', db * scaleX * 0.5 + 1);
-        circle.setAttribute('fill', '#B87333');
-        svgBarras.appendChild(circle);
-      }
-      
-      const lineD = document.getElementById('svg-line-d');
-      lineD.setAttribute('y2', y_bar);
+  function addBar(pos) {
+    const qty = parseInt(document.getElementById(`qty-${pos}`).value);
+    const diam = parseFloat(document.getElementById(`diam-${pos}`).value);
+    if(qty > 0 && diam > 0) {
+      if(pos === 'top') barsTop.push({diam, qty});
+      else barsBot.push({diam, qty});
+      updateLists();
+      renderSVG();
     }
   }
 
-  // Escuchadores dinámicos
-  ['b','h','rec','n-barras','diam-barras'].forEach(id => {
-    document.getElementById(id).addEventListener('input', actualizarVisual);
-  });
-  window.addEventListener('DOMContentLoaded', actualizarVisual);
+  function removeBar(pos, index) {
+    if(pos === 'top') barsTop.splice(index, 1);
+    else barsBot.splice(index, 1);
+    updateLists();
+    renderSVG();
+  }
 
+  function updateLists() {
+    const renderHTML = (arr, pos) => arr.map((b, i) => `
+      <div class="bar-item">
+        <span>${b.qty} Ø ${b.diam*10}mm</span>
+        <button class="btn-remove" onclick="removeBar('${pos}', ${i})">X</button>
+      </div>
+    `).join('');
+    
+    document.getElementById('list-top').innerHTML = renderHTML(barsTop, 'top') || '<span style="color:var(--muted)">Sin acero</span>';
+    document.getElementById('list-bot').innerHTML = renderHTML(barsBot, 'bot') || '<span style="color:var(--muted)">Sin acero</span>';
+  }
+
+  // ALGORITMO DE DISTRIBUCIÓN EN CAPAS
+  function calculateLayers(barsArray, b, rec, dest) {
+    let flatBars = [];
+    barsArray.forEach(g => { for(let i=0; i<g.qty; i++) flatBars.push(g.diam); });
+    flatBars.sort((x, y) => y - x); // Más gruesas primero
+    
+    const win = b - 2*rec - 2*dest; // Ancho interno libre del estribo
+    let layers = [];
+    let currLayer = [];
+    let currW = 0;
+
+    for(let db of flatBars) {
+      let reqW = (currLayer.length === 0) ? db : Math.max(2.5, db) + db;
+      if(currW + reqW <= win) {
+        currLayer.push(db);
+        currW += reqW;
+      } else {
+        layers.push(currLayer);
+        currLayer = [db];
+        currW = db;
+      }
+    }
+    if(currLayer.length > 0) layers.push(currLayer);
+    return layers;
+  }
+
+  // DIBUJAR VIGA 1:1 EN SVG
+  function renderSVG() {
+    const b = parseFloat(document.getElementById('b').value) || 30;
+    const h = parseFloat(document.getElementById('h').value) || 50;
+    const rec = parseFloat(document.getElementById('rec').value) || 3;
+    const dest = parseFloat(document.getElementById('estribo').value) || 0.8;
+    
+    const svg = document.getElementById('svg-viga');
+    // Setear viewBox para coordenadas 1:1 en cm, más un margen
+    svg.setAttribute('viewBox', `-20 -20 ${b + 40} ${h + 40}`);
+    
+    let html = `
+      <rect x="0" y="0" width="${b}" height="${h}" fill="#111" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="${rec}" y="${rec}" width="${b - 2*rec}" height="${h - 2*rec}" rx="1" fill="transparent" stroke="var(--muted)" stroke-width="${dest}"/>
+    `;
+
+    // Dibujar Acero de Montaje (Top)
+    let topLayers = calculateLayers(barsTop, b, rec, dest);
+    let yTop = rec + dest;
+    let d_prime = 0;
+    let As_prime_total = 0;
+
+    topLayers.forEach(layer => {
+      let maxDb = Math.max(...layer);
+      yTop += maxDb/2;
+      let win = b - 2*rec - 2*dest;
+      let startX = rec + dest + layer[0]/2;
+      let stepX = layer.length > 1 ? (win - layer[0]/2 - layer[layer.length-1]/2) / (layer.length - 1) : 0;
+      if(layer.length === 1) startX = b/2;
+
+      layer.forEach((db, i) => {
+        let cx = startX + i*stepX;
+        html += `<circle cx="${cx}" cy="${yTop}" r="${db/2}" fill="var(--green)"/>`;
+        As_prime_total += (Math.PI * db*db)/4;
+        d_prime += (Math.PI * db*db)/4 * yTop;
+      });
+      yTop += maxDb/2 + 2.5; // Espaciamiento vertical para la sig capa
+    });
+    if(As_prime_total > 0) d_prime /= As_prime_total;
+
+    // Dibujar Acero Principal (Bottom) y calcular d, dt
+    let botLayers = calculateLayers(barsBot, b, rec, dest);
+    if(botLayers.length > 1) document.getElementById('alert-capas').style.display = 'block';
+    else document.getElementById('alert-capas').style.display = 'none';
+
+    let yBot = h - rec - dest; // Cara interna inferior del estribo
+    let As_total = 0;
+    let sum_d = 0;
+    let d_t = 0;
+
+    botLayers.forEach((layer, idx) => {
+      let maxDb = Math.max(...layer);
+      yBot -= maxDb/2; // Centro de esta capa
+      if(idx === 0) d_t = yBot; // La primera capa desde abajo es la más traccionada
+
+      let win = b - 2*rec - 2*dest;
+      let startX = rec + dest + layer[0]/2;
+      let stepX = layer.length > 1 ? (win - layer[0]/2 - layer[layer.length-1]/2) / (layer.length - 1) : 0;
+      if(layer.length === 1) startX = b/2;
+
+      layer.forEach((db, i) => {
+        let cx = startX + i*stepX;
+        html += `<circle cx="${cx}" cy="${yBot}" r="${db/2}" fill="var(--copper)"/>`;
+        let area = (Math.PI * db*db)/4;
+        As_total += area;
+        sum_d += area * yBot;
+      });
+      yBot -= (maxDb/2 + Math.max(2.5, maxDb)); // Subir para la sig capa libre de 2.5cm o db
+    });
+
+    let d_real = As_total > 0 ? sum_d / As_total : 0;
+
+    // Lineas de cota
+    if(d_real > 0) {
+      html += `
+        <line x1="${b+5}" y1="0" x2="${b+15}" y2="0" stroke="var(--text)" stroke-width="0.5"/>
+        <line x1="${b+5}" y1="${d_real}" x2="${b+15}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5" stroke-dasharray="2 1"/>
+        <line x1="${b+10}" y1="0" x2="${b+10}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5"/>
+        <text x="${b+14}" y="${d_real/2}" fill="var(--copper)" font-family="Share Tech Mono" font-size="8" transform="rotate(-90 ${b+14} ${d_real/2})">d = ${d_real.toFixed(1)}</text>
+      `;
+    }
+    
+    svg.innerHTML = html;
+    return {As_total, As_prime_total, d_real, d_t, d_prime};
+  }
+
+  // EVENTOS PARA ACTUALIZAR EN TIEMPO REAL
+  ['fc','fy','b','h','rec','estribo'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderSVG);
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    // Añadir valores por defecto
+    addBar('top'); addBar('bot');
+  });
+
+  // RUTINA DE CÁLCULO PRINCIPAL
   function ejecutarCalculo() {
     const fc = parseFloat(document.getElementById('fc').value);
     const fy = parseFloat(document.getElementById('fy').value);
     const b = parseFloat(document.getElementById('b').value);
     const h = parseFloat(document.getElementById('h').value);
-    const rec = parseFloat(document.getElementById('rec').value);
-    const n = parseInt(document.getElementById('n-barras').value);
-    const db = parseFloat(document.getElementById('diam-barras').value);
+    const Es = 2000000;
 
-    const d_estribo = 0.8;
-    const d = h - rec - d_estribo - (db / 2);
-    const dt = d; // Asumimos 1 capa para este simulador académico
-    const As = n * (Math.PI * Math.pow(db, 2) / 4);
+    const geom = renderSVG();
+    const As = geom.As_total;
+    const As_prime = geom.As_prime_total;
+    const d = geom.d_real;
+    const dt = geom.d_t;
+    const dp = geom.d_prime;
 
-    // Beta 1
-    let beta1 = 0.85;
-    if(fc > 280) beta1 = Math.max(0.65, 0.85 - 0.05 * (fc - 280) / 70);
+    if(As === 0) { alert("Debe agregar acero principal a tracción."); return; }
 
-    const a = (As * fy) / (0.85 * fc * b);
-    const c = a / beta1;
+    // Acero Mínimo
+    const As_min = Math.max(14/fy, 0.8*Math.sqrt(fc)/fy) * b * d;
     
-    // Deformación unitaria de tracción
-    const et = 0.003 * ((dt - c) / c);
-    const ey = fy / 2000000; // Deformación fluencia
-
-    // Factor phi (ACI 318)
-    let phi = 0.90;
-    if(et >= 0.005) {
-      phi = 0.90;
-    } else if(et <= ey) {
-      phi = 0.65;
+    // Verificación Acero de Montaje > As_min
+    const alertMontaje = document.getElementById('alert-montaje');
+    if(As_prime < As_min) {
+      alertMontaje.style.display = 'block';
+      alertMontaje.textContent = `⚠ El acero de montaje (${As_prime.toFixed(2)} cm²) es menor al mínimo normativo (${As_min.toFixed(2)} cm²).`;
     } else {
-      phi = 0.65 + 0.25 * ((et - ey) / (0.005 - ey));
+      alertMontaje.style.display = 'none';
     }
 
-    const Mn = As * fy * (d - a/2) / 100000; // ton-m
-    const phiMn = phi * Mn;
-    const rho = As / (b * d);
+    // BISECCIÓN PARA ENCONTRAR EJE NEUTRO 'c'
+    let beta1 = fc > 280 ? Math.max(0.65, 0.85 - 0.05 * (fc - 280) / 70) : 0.85;
+    let c_min = 0.001, c_max = h;
+    let c = 0, a, Cc, Cs, T, es_prime, fs_prime, es;
 
-    // Mostrar Resultados
+    for(let i=0; i<100; i++) {
+      c = (c_min + c_max) / 2;
+      a = beta1 * c;
+      Cc = 0.85 * fc * a * b;
+      
+      es_prime = 0.003 * (c - dp) / c;
+      fs_prime = es_prime * Es;
+      if(fs_prime > fy) fs_prime = fy;
+      if(fs_prime < -fy) fs_prime = -fy; // si montaje entra en tracción
+      
+      Cs = As_prime * (fs_prime - 0.85 * fc); // restamos el hueco de hormigón
+      
+      es = 0.003 * (d - c) / c;
+      let fs = es * Es;
+      if(fs > fy) fs = fy;
+      
+      T = As * fs;
+      
+      if((Cc + Cs) > T) c_max = c; // c es muy grande
+      else c_min = c; // c es muy pequeño
+    }
+
+    let et = 0.003 * (dt - c) / c;
+    
+    // Factor de reducción ACI 318
+    let phi = 0.90;
+    let estado = "DÚCTIL (Controlado por Tracción)";
+    if(et < 0.005) {
+      let ey = fy / Es;
+      if(et <= ey) {
+        phi = 0.65;
+        estado = "FRÁGIL (Controlado por Compresión)";
+      } else {
+        phi = 0.65 + 0.25 * ((et - ey) / (0.005 - ey));
+        estado = "TRANSICIÓN";
+      }
+    }
+
+    // Acero Máximo (Límite Dúctil εt = 0.004)
+    let c_max_ductil = dt * 0.003 / (0.003 + 0.004);
+    let a_max_ductil = beta1 * c_max_ductil;
+    let Cc_max = 0.85 * fc * a_max_ductil * b;
+    let es_prime_max = 0.003 * (c_max_ductil - dp) / c_max_ductil;
+    let fs_prime_max = Math.min(es_prime_max * Es, fy);
+    let Cs_max = As_prime * (fs_prime_max - 0.85 * fc);
+    let As_max = (Cc_max + Cs_max) / fy;
+
+    // Momento Nominal
+    let Mn = (Cc * (d - a/2) + Cs * (d - dp)) / 100000; // ton-m
+    let phiMn = phi * Mn;
+
+    // IMPRIMIR RESULTADOS
     document.getElementById('res-phimn').textContent = phiMn.toFixed(3);
     document.getElementById('res-phi').textContent = phi.toFixed(3);
     document.getElementById('res-d').textContent = d.toFixed(2);
-    document.getElementById('res-et').textContent = (et*1000).toFixed(2);
+    document.getElementById('res-dt').textContent = dt.toFixed(2);
     document.getElementById('res-c').textContent = c.toFixed(2);
-    document.getElementById('res-rho').textContent = (rho*100).toFixed(2);
+    document.getElementById('res-et').textContent = et.toFixed(4);
 
-    document.getElementById('mem-as').textContent = As.toFixed(2) + ' cm²';
-    document.getElementById('mem-d').textContent = d.toFixed(2) + ' cm';
-    document.getElementById('mem-a').textContent = a.toFixed(2) + ' cm';
-    document.getElementById('mem-c').textContent = c.toFixed(2) + ' cm';
-    document.getElementById('mem-et').textContent = et.toFixed(5);
-    document.getElementById('mem-phi').textContent = `φ = ${phi.toFixed(3)} ${et >= 0.005 ? '(Tensión controlada)' : '(Transición)'}`;
-
-    document.getElementById('results').classList.add('visible');
+    document.getElementById('mem-as').textContent = As.toFixed(2) + " cm²";
+    document.getElementById('mem-as-prime').textContent = As_prime.toFixed(2) + " cm²";
+    document.getElementById('mem-asmin').textContent = As_min.toFixed(2) + " cm²";
+    document.getElementById('mem-asmax').textContent = As_max.toFixed(2) + " cm²";
     
-    dibujarGrafica(fc, fy, b, d, As, phiMn);
+    document.getElementById('mem-a').textContent = a.toFixed(2) + " cm";
+    document.getElementById('mem-es').textContent = es.toFixed(5);
+    document.getElementById('mem-es-prime').textContent = es_prime.toFixed(5);
+    document.getElementById('mem-fs-prime').textContent = fs_prime.toFixed(0) + " kg/cm²";
+    document.getElementById('mem-dt').textContent = dt.toFixed(2) + " cm";
+    document.getElementById('mem-et-calc').textContent = et.toFixed(5);
+    
+    const estDOM = document.getElementById('mem-estado');
+    estDOM.textContent = estado;
+    estDOM.style.color = et >= 0.005 ? "var(--green)" : (et > fy/Es ? "var(--warn)" : "var(--danger)");
+
+    document.getElementById('panel-resultados').style.display = 'block';
+
+    dibujarCurvaDinamica(fc, fy, b, d, dt, dp, As_prime, beta1, As_max, As, phiMn);
   }
 
-  function dibujarGrafica(fc, fy, b, d, As_user, phiMn_user) {
-    const As_puntos = [];
-    const Mn_puntos = [];
+  // GRAFICA TEÓRICA MEJORADA CON BISECCIÓN
+  function dibujarCurvaDinamica(fc, fy, b, d, dt, dp, As_prime, beta1, As_max, As_user, phiMn_user) {
+    const Es = 2000000;
+    let PuntosAs = [];
+    let PuntosMn = [];
     
-    for(let As_i = 1; As_i <= (b*d*0.03); As_i += 0.5) {
-      As_puntos.push(As_i);
-      let a = (As_i * fy) / (0.85 * fc * b);
-      let c = a / 0.85;
-      let et = 0.003 * ((d - c) / c);
-      let phi = 0.90;
-      if(et < 0.005) phi = 0.65 + 0.25 * ((et - 0.002) / 0.003);
-      if(et <= 0.002) phi = 0.65;
+    // Variamos As desde 0.5 cm2 hasta 1.5 * As_max
+    for(let area = 0.5; area <= As_max * 1.5; area += 0.5) {
+      PuntosAs.push(area.toFixed(1));
       
-      let phiMn = phi * (As_i * fy * (d - a/2) / 100000);
-      Mn_puntos.push(phiMn);
+      // Bisección para este As en particular
+      let c_m = 0.001, c_M = 200;
+      let c_i = 0, a_i, Cc_i, Cs_i, T_i, es_i, et_i, phi_i;
+      
+      for(let j=0; j<50; j++) {
+        c_i = (c_m + c_M) / 2;
+        a_i = beta1 * c_i;
+        Cc_i = 0.85 * fc * a_i * b;
+        
+        let esp = 0.003 * (c_i - dp) / c_i;
+        let fsp = Math.max(-fy, Math.min(esp * Es, fy));
+        Cs_i = As_prime * (fsp - 0.85 * fc);
+        
+        es_i = 0.003 * (d - c_i) / c_i;
+        let fs_i = Math.min(es_i * Es, fy);
+        T_i = area * fs_i;
+        
+        if((Cc_i + Cs_i) > T_i) c_M = c_i; else c_m = c_i;
+      }
+      
+      et_i = 0.003 * (dt - c_i) / c_i;
+      phi_i = 0.90;
+      let ey = fy / Es;
+      if(et_i < 0.005) {
+        if(et_i <= ey) phi_i = 0.65;
+        else phi_i = 0.65 + 0.25 * ((et_i - ey)/(0.005 - ey));
+      }
+      
+      let Mn_i = (Cc_i * (d - a_i/2) + Cs_i * (d - dp)) / 100000;
+      PuntosMn.push((phi_i * Mn_i).toFixed(3));
     }
 
     if(chartInstance) chartInstance.destroy();
@@ -519,29 +532,29 @@
     chartInstance = new Chart(ctx, {
       type: 'line',
       data: {
-        labels: As_puntos.map(x => x.toFixed(1)),
+        labels: PuntosAs,
         datasets: [{
           label: 'Curva Teórica φMn',
-          data: Mn_puntos,
+          data: PuntosMn,
           borderColor: '#228B22',
           borderWidth: 2,
           pointRadius: 0,
-          tension: 0.3
+          tension: 0.2
         },
         {
-          label: 'Tu Viga',
-          data: [{x: As_user.toFixed(1), y: phiMn_user}],
+          label: 'Tu Diseño Actual',
+          data: [{x: As_user.toFixed(1), y: phiMn_user.toFixed(3)}],
           backgroundColor: '#B87333',
           borderColor: '#FFF',
-          pointRadius: 8,
+          pointRadius: 7,
           type: 'scatter'
         }]
       },
       options: {
         responsive: true,
         scales: {
-          x: { title: { display: true, text: 'Área de Acero As (cm²)', color:'#8b9b96' }, grid:{color:'#2a3b36'} },
-          y: { title: { display: true, text: 'Momento φMn (ton-m)', color:'#8b9b96' }, grid:{color:'#2a3b36'} }
+          x: { title: { display: true, text: 'Área Acero Principal As (cm²)', color:'#8b9b96' }, grid:{color:'#2a3b36'} },
+          y: { title: { display: true, text: 'Momento φMn (ton·m)', color:'#8b9b96' }, grid:{color:'#2a3b36'} }
         },
         plugins: { legend: { labels: { color: '#e8eaf0', font:{family:'Share Tech Mono'} } } }
       }
