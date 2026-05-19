@@ -13,11 +13,11 @@
     --border:   #2a3b36;
     --text:     #e8eaf0;
     --muted:    #8b9b96;
-    --copper:   #B87333; /* Identidad Firmamentum */
-    --green:    #228B22; /* Identidad Firmamentum */
+    --copper:   #B87333; 
+    --green:    #228B22; 
     --warn:     #f59e0b;
     --danger:   #ef4444;
-    --mono:     'Share Tech Mono', monospace; /* Estilo TI-NSPIRE */
+    --mono:     'Share Tech Mono', monospace; 
     --sans:     'DM Sans', sans-serif;
   }
 
@@ -34,14 +34,14 @@
     background-size: 40px 40px; pointer-events: none; z-index: 0;
   }
 
-  .wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+  .wrap { position: relative; z-index: 1; max-width: 1050px; margin: 0 auto; padding: 40px 20px 80px; }
 
   header { border-bottom: 1px solid var(--border); margin-bottom: 30px; padding-bottom: 20px; }
   header h1 { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.1; }
   header h1 em { font-style: normal; color: var(--copper); }
   .header-tag { font-family: var(--mono); font-size: 13px; color: var(--copper); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
 
-  .layout { display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start; }
+  .layout { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
   @media(max-width: 800px) { .layout { grid-template-columns: 1fr; } }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 24px;}
@@ -64,7 +64,7 @@
     border: none; border-radius: 4px; cursor: pointer; transition: opacity 0.2s;
   }
   .btn:hover { opacity: 0.9; }
-  .btn-small { padding: 8px 12px; background: var(--green); border-radius: 4px; color: #fff; border: none; cursor: pointer; font-family: var(--mono); }
+  .btn-small { padding: 8px 12px; background: var(--copper); border-radius: 4px; color: #000; font-weight: bold; border: none; cursor: pointer; font-family: var(--mono); }
   .btn-remove { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 2px 6px; border-radius: 4px; cursor: pointer; font-family: var(--mono); font-size: 12px;}
 
   .bar-list { margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px; font-family: var(--mono); font-size: 13px; min-height: 40px;}
@@ -82,12 +82,14 @@
 
   .alert { padding: 12px; border-radius: 4px; font-family: var(--mono); font-size: 12px; margin-bottom: 16px; border-left: 4px solid; }
   .alert-danger { background: rgba(239,68,68,.1); color: var(--danger); border-color: var(--danger); }
-  .alert-success { background: rgba(34,139,34,.1); color: var(--green); border-color: var(--green); }
+  .alert-warn { background: rgba(245,158,11,.1); color: var(--warn); border-color: var(--warn); }
 
   .mem-block { background: var(--bg); border: 1px solid var(--border); padding: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 16px; }
   .mem-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
   .mem-line span:last-child { color: var(--text); }
   .mem-sep { border-bottom: 1px dashed var(--border); margin: 8px 0; }
+  
+  .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@
   <header>
     <div class="header-tag">FIRMAMENTUM Engineering</div>
     <h1>Análisis Avanzado <em>Multicapa</em></h1>
-    <p style="color:var(--muted); font-size:14px; margin-top:8px;">Motor de cálculo con bisección iterativa. Dibuja dinámicamente las capas de acero verificando la separación libre mínima (ACI 318 / NB 1225001).</p>
+    <p style="color:var(--muted); font-size:14px; margin-top:8px;">Motor de cálculo con bisección iterativa. Integración de armadura de montaje (compresión/tracción) y refuerzo adicional en capas.</p>
   </header>
 
   <div class="layout">
@@ -125,42 +127,48 @@
       </div>
 
       <div class="card">
-        <div class="card-title">2. Acero de Montaje (Compresión)</div>
+        <div class="card-title">
+          <span class="legend-dot" style="background:var(--green)"></span>2. Acero de Montaje (Cajón Base)
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Armadura perimetral continua. Aporta a compresión y a la tracción base.</p>
         <div class="grid-3">
-          <div class="field"><label>Cant.</label><input type="number" id="qty-top" value="2" min="1"></div>
+          <div class="field"><label>Cant. Sup.</label><input type="number" id="mont-qty-top" value="2" min="2"></div>
+          <div class="field"><label>Cant. Inf.</label><input type="number" id="mont-qty-bot" value="2" min="2"></div>
           <div class="field">
-            <label>Diám.</label>
-            <select id="diam-top">
-              <option value="1.0">10mm</option>
-              <option value="1.2" selected>12mm</option>
-              <option value="1.6">16mm</option>
-              <option value="2.0">20mm</option>
+            <label>Diám. Montaje</label>
+            <select id="mont-diam">
+              <option value="1.0">Ø 10mm</option>
+              <option value="1.2">Ø 12mm</option>
+              <option value="1.6" selected>Ø 16mm</option>
+              <option value="2.0">Ø 20mm</option>
             </select>
           </div>
-          <div class="field"><button class="btn-small" onclick="addBar('top')">Añadir</button></div>
         </div>
-        <div class="bar-list" id="list-top"></div>
-        <div id="alert-montaje" class="alert alert-danger" style="display:none; margin-top:10px;">⚠ El acero de montaje es menor a la cuantía mínima.</div>
+        <div id="alert-montaje" class="alert alert-warn" style="display:none; margin-top:8px;"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">3. Acero Principal (Tracción)</div>
+        <div class="card-title">
+          <span class="legend-dot" style="background:var(--copper)"></span>3. Acero de Refuerzo (Tracción)
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Varillas adicionales en la zona inferior por momentos flectores.</p>
         <div class="grid-3">
-          <div class="field"><label>Cant.</label><input type="number" id="qty-bot" value="3" min="1"></div>
+          <div class="field"><label>Cantidad</label><input type="number" id="qty-ref" value="2" min="1"></div>
           <div class="field">
-            <label>Diám.</label>
-            <select id="diam-bot">
-              <option value="1.0">10mm</option>
-              <option value="1.2">12mm</option>
-              <option value="1.6">16mm</option>
-              <option value="2.0" selected>20mm</option>
-              <option value="2.5">25mm</option>
+            <label>Diám. Refuerzo</label>
+            <select id="diam-ref">
+              <option value="1.0">Ø 10mm</option>
+              <option value="1.2">Ø 12mm</option>
+              <option value="1.6">Ø 16mm</option>
+              <option value="2.0" selected>Ø 20mm</option>
+              <option value="2.5">Ø 25mm</option>
+              <option value="3.2">Ø 32mm</option>
             </select>
           </div>
-          <div class="field"><button class="btn-small" onclick="addBar('bot')">Añadir</button></div>
+          <div class="field"><button class="btn-small" onclick="addRefuerzo()">Añadir</button></div>
         </div>
-        <div class="bar-list" id="list-bot"></div>
-        <div id="alert-capas" class="alert alert-danger" style="display:none; margin-top:10px;">⚠ Las barras se han distribuido en múltiples capas.</div>
+        <div class="bar-list" id="list-ref"></div>
+        <div id="alert-capas" class="alert alert-danger" style="display:none; margin-top:10px;">⚠ El acero se ha apilado en múltiples capas. Revisa el peralte real 'd'.</div>
       </div>
       
       <button class="btn" onclick="ejecutarCalculo()">Analizar Sección ⟶</button>
@@ -184,28 +192,28 @@
         </div>
 
         <div class="mem-block">
-          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">1. Cuantías y Límites Normativos</span><span></span></div>
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">1. Desglose de Cuantías (As)</span><span></span></div>
           <div class="mem-sep"></div>
-          <div class="mem-line"><span>Área Tracción (As)</span><strong id="mem-as"></strong></div>
-          <div class="mem-line"><span>Área Compresión (As')</span><strong id="mem-as-prime"></strong></div>
-          <div class="mem-line"><span>Acero Mínimo (As_min)</span><span id="mem-asmin"></span></div>
+          <div class="mem-line"><span>As' (Montaje Sup. Compresión)</span><strong id="mem-as-prime"></strong></div>
+          <div class="mem-line"><span>As_base (Montaje Inf. Tracción)</span><span id="mem-as-base"></span></div>
+          <div class="mem-line"><span>As_adicional (Refuerzo Tracción)</span><span id="mem-as-ref"></span></div>
+          <div class="mem-line"><span>As TOTAL Tracción</span><strong id="mem-as" style="color:var(--copper)"></strong></div>
+          <div class="mem-line"><span>Acero Mínimo Normativo (As_min)</span><span id="mem-asmin"></span></div>
           <div class="mem-line"><span>Acero Máximo Ductilidad (As_max para εt=0.004)</span><span id="mem-asmax"></span></div>
           <br>
-          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">2. Cálculo Iterativo de Bisección</span><span></span></div>
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">2. Iteración Numérica de Equilibrio</span><span></span></div>
           <div class="mem-sep"></div>
           <div class="mem-line"><span>Profundidad Bloque Compresión (a = β₁·c)</span><span id="mem-a"></span></div>
-          <div class="mem-line"><span>Deformación Acero Tracción (ε_s)</span><span id="mem-es"></span></div>
+          <div class="mem-line"><span>Deformación Acero Tracción (ε_s medio)</span><span id="mem-es"></span></div>
           <div class="mem-line"><span>Deformación Acero Compresión (ε_s')</span><span id="mem-es-prime"></span></div>
           <div class="mem-line"><span>Tensión Acero Compresión (f's)</span><span id="mem-fs-prime"></span></div>
           <br>
-          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">3. Determinación de φ</span><span></span></div>
+          <div class="mem-line"><span style="color:var(--copper); font-weight:bold;">3. Condición Normativa</span><span></span></div>
           <div class="mem-sep"></div>
-          <div class="mem-line"><span>Canto a capa extrema en tracción (d_t)</span><span id="mem-dt"></span></div>
-          <div class="mem-line"><span>Deformación capa extrema (ε_t = 0.003·(d_t - c)/c)</span><span id="mem-et-calc"></span></div>
           <div class="mem-line"><span>Estado de la sección</span><strong id="mem-estado" style="color:var(--green)"></strong></div>
         </div>
 
-        <div class="card-title" style="margin-top:30px;">Curva Teórica φMn vs As (Con Bisección)</div>
+        <div class="card-title" style="margin-top:30px;">Curva Teórica φMn vs As (Eje Matemático)</div>
         <canvas id="grafica" height="200"></canvas>
       </div>
 
@@ -214,76 +222,46 @@
 </div>
 
 <script>
-  // ESTADO GLOBAL
-  let barsTop = []; // [{diam: 1.2, qty: 2}]
-  let barsBot = [];
+  let barsRefuerzo = []; 
   let chartInstance = null;
 
-  function addBar(pos) {
-    const qty = parseInt(document.getElementById(`qty-${pos}`).value);
-    const diam = parseFloat(document.getElementById(`diam-${pos}`).value);
+  function addRefuerzo() {
+    const qty = parseInt(document.getElementById(`qty-ref`).value);
+    const diam = parseFloat(document.getElementById(`diam-ref`).value);
     if(qty > 0 && diam > 0) {
-      if(pos === 'top') barsTop.push({diam, qty});
-      else barsBot.push({diam, qty});
+      barsRefuerzo.push({diam, qty});
       updateLists();
       renderSVG();
     }
   }
 
-  function removeBar(pos, index) {
-    if(pos === 'top') barsTop.splice(index, 1);
-    else barsBot.splice(index, 1);
+  function removeRefuerzo(index) {
+    barsRefuerzo.splice(index, 1);
     updateLists();
     renderSVG();
   }
 
   function updateLists() {
-    const renderHTML = (arr, pos) => arr.map((b, i) => `
+    const html = barsRefuerzo.map((b, i) => `
       <div class="bar-item">
         <span>${b.qty} Ø ${b.diam*10}mm</span>
-        <button class="btn-remove" onclick="removeBar('${pos}', ${i})">X</button>
+        <button class="btn-remove" onclick="removeRefuerzo(${i})">X</button>
       </div>
     `).join('');
-    
-    document.getElementById('list-top').innerHTML = renderHTML(barsTop, 'top') || '<span style="color:var(--muted)">Sin acero</span>';
-    document.getElementById('list-bot').innerHTML = renderHTML(barsBot, 'bot') || '<span style="color:var(--muted)">Sin acero</span>';
+    document.getElementById('list-ref').innerHTML = html || '<span style="color:var(--muted)">Sin refuerzo adicional</span>';
   }
 
-  // ALGORITMO DE DISTRIBUCIÓN EN CAPAS
-  function calculateLayers(barsArray, b, rec, dest) {
-    let flatBars = [];
-    barsArray.forEach(g => { for(let i=0; i<g.qty; i++) flatBars.push(g.diam); });
-    flatBars.sort((x, y) => y - x); // Más gruesas primero
-    
-    const win = b - 2*rec - 2*dest; // Ancho interno libre del estribo
-    let layers = [];
-    let currLayer = [];
-    let currW = 0;
-
-    for(let db of flatBars) {
-      let reqW = (currLayer.length === 0) ? db : Math.max(2.5, db) + db;
-      if(currW + reqW <= win) {
-        currLayer.push(db);
-        currW += reqW;
-      } else {
-        layers.push(currLayer);
-        currLayer = [db];
-        currW = db;
-      }
-    }
-    if(currLayer.length > 0) layers.push(currLayer);
-    return layers;
-  }
-
-  // DIBUJAR VIGA 1:1 EN SVG
   function renderSVG() {
     const b = parseFloat(document.getElementById('b').value) || 30;
     const h = parseFloat(document.getElementById('h').value) || 50;
     const rec = parseFloat(document.getElementById('rec').value) || 3;
     const dest = parseFloat(document.getElementById('estribo').value) || 0.8;
     
+    const nMontTop = parseInt(document.getElementById('mont-qty-top').value) || 2;
+    const nMontBot = parseInt(document.getElementById('mont-qty-bot').value) || 2;
+    const diamMont = parseFloat(document.getElementById('mont-diam').value) || 1.6;
+
     const svg = document.getElementById('svg-viga');
-    // Setear viewBox para coordenadas 1:1 en cm, más un margen
     svg.setAttribute('viewBox', `-20 -20 ${b + 40} ${h + 40}`);
     
     let html = `
@@ -291,83 +269,132 @@
       <rect x="${rec}" y="${rec}" width="${b - 2*rec}" height="${h - 2*rec}" rx="1" fill="transparent" stroke="var(--muted)" stroke-width="${dest}"/>
     `;
 
-    // Dibujar Acero de Montaje (Top)
-    let topLayers = calculateLayers(barsTop, b, rec, dest);
-    let yTop = rec + dest;
-    let d_prime = 0;
-    let As_prime_total = 0;
+    // 1. DIBUJAR MONTAJE SUPERIOR (COMPRESIÓN)
+    let yTop = rec + dest + diamMont/2;
+    let d_prime = yTop;
+    let As_prime = nMontTop * (Math.PI * diamMont * diamMont) / 4;
+    
+    let win = b - 2*rec - 2*dest;
+    let startX_top = rec + dest + diamMont/2;
+    let stepX_top = nMontTop > 1 ? (win - diamMont) / (nMontTop - 1) : 0;
+    
+    for(let i=0; i<nMontTop; i++) {
+      html += `<circle cx="${startX_top + i*stepX_top}" cy="${yTop}" r="${diamMont/2}" fill="var(--green)"/>`;
+    }
 
-    topLayers.forEach(layer => {
-      let maxDb = Math.max(...layer);
-      yTop += maxDb/2;
-      let win = b - 2*rec - 2*dest;
-      let startX = rec + dest + layer[0]/2;
-      let stepX = layer.length > 1 ? (win - layer[0]/2 - layer[layer.length-1]/2) / (layer.length - 1) : 0;
-      if(layer.length === 1) startX = b/2;
-
-      layer.forEach((db, i) => {
-        let cx = startX + i*stepX;
-        html += `<circle cx="${cx}" cy="${yTop}" r="${db/2}" fill="var(--green)"/>`;
-        As_prime_total += (Math.PI * db*db)/4;
-        d_prime += (Math.PI * db*db)/4 * yTop;
-      });
-      yTop += maxDb/2 + 2.5; // Espaciamiento vertical para la sig capa
+    // 2. DIBUJAR MONTAJE INFERIOR + REFUERZO (TRACCIÓN)
+    let As_base = nMontBot * (Math.PI * diamMont * diamMont) / 4;
+    let As_ref = 0;
+    
+    let flatRefuerzo = [];
+    barsRefuerzo.forEach(g => { 
+      for(let i=0; i<g.qty; i++) flatRefuerzo.push(g.diam); 
+      As_ref += g.qty * (Math.PI * g.diam * g.diam) / 4;
     });
-    if(As_prime_total > 0) d_prime /= As_prime_total;
+    flatRefuerzo.sort((x, y) => y - x); // Más gruesas primero
 
-    // Dibujar Acero Principal (Bottom) y calcular d, dt
-    let botLayers = calculateLayers(barsBot, b, rec, dest);
-    if(botLayers.length > 1) document.getElementById('alert-capas').style.display = 'block';
-    else document.getElementById('alert-capas').style.display = 'none';
+    let botLayers = [];
+    let currentLayer = [];
+    let currentW = 0;
 
-    let yBot = h - rec - dest; // Cara interna inferior del estribo
-    let As_total = 0;
+    // Acomodar primero el montaje base en la Capa 1
+    for(let i=0; i<nMontBot; i++) {
+      let reqW = currentLayer.length === 0 ? diamMont : Math.max(2.5, diamMont) + diamMont;
+      if(currentW + reqW <= win) {
+        currentLayer.push({d: diamMont, type: 'montaje'});
+        currentW += reqW;
+      } else {
+        botLayers.push(currentLayer);
+        currentLayer = [{d: diamMont, type: 'montaje'}];
+        currentW = diamMont;
+      }
+    }
+
+    // Acomodar refuerzo adicional
+    for(let db of flatRefuerzo) {
+      let reqW = currentLayer.length === 0 ? db : Math.max(2.5, db) + db;
+      if(currentW + reqW <= win) {
+        currentLayer.push({d: db, type: 'refuerzo'});
+        currentW += reqW;
+      } else {
+        botLayers.push(currentLayer);
+        currentLayer = [{d: db, type: 'refuerzo'}];
+        currentW = db;
+      }
+    }
+    if(currentLayer.length > 0) botLayers.push(currentLayer);
+
+    // Reorganizar visualmente la Capa 1: Montaje a las esquinas, refuerzo al medio
+    if(botLayers.length > 0) {
+      let l1 = botLayers[0];
+      let montajes = l1.filter(b => b.type === 'montaje');
+      let refuerzos = l1.filter(b => b.type === 'refuerzo');
+      let arreglado = [];
+      if(montajes.length > 0) arreglado.push(montajes.shift());
+      arreglado.push(...refuerzos);
+      arreglado.push(...montajes);
+      botLayers[0] = arreglado;
+    }
+
+    // Dibujar capas inferiores y calcular d ponderado
+    let yBot = h - rec - dest; 
     let sum_d = 0;
+    let As_total = As_base + As_ref;
     let d_t = 0;
 
+    document.getElementById('alert-capas').style.display = botLayers.length > 1 ? 'block' : 'none';
+
     botLayers.forEach((layer, idx) => {
-      let maxDb = Math.max(...layer);
-      yBot -= maxDb/2; // Centro de esta capa
-      if(idx === 0) d_t = yBot; // La primera capa desde abajo es la más traccionada
+      let maxDb = Math.max(...layer.map(b => b.d));
+      yBot -= maxDb/2; 
+      if(idx === 0) d_t = yBot; 
 
-      let win = b - 2*rec - 2*dest;
-      let startX = rec + dest + layer[0]/2;
-      let stepX = layer.length > 1 ? (win - layer[0]/2 - layer[layer.length-1]/2) / (layer.length - 1) : 0;
-      if(layer.length === 1) startX = b/2;
+      let startX_bot = rec + dest + layer[0].d/2;
+      let stepX_bot = layer.length > 1 ? (win - layer[0].d/2 - layer[layer.length-1].d/2) / (layer.length - 1) : 0;
+      if(layer.length === 1) startX_bot = b/2;
 
-      layer.forEach((db, i) => {
-        let cx = startX + i*stepX;
-        html += `<circle cx="${cx}" cy="${yBot}" r="${db/2}" fill="var(--copper)"/>`;
-        let area = (Math.PI * db*db)/4;
-        As_total += area;
-        sum_d += area * yBot;
+      layer.forEach((bar, i) => {
+        let cx = startX_bot + i*stepX_bot;
+        let color = bar.type === 'montaje' ? 'var(--green)' : 'var(--copper)';
+        html += `<circle cx="${cx}" cy="${yBot}" r="${bar.d/2}" fill="${color}"/>`;
+        sum_d += ((Math.PI * bar.d * bar.d) / 4) * yBot;
       });
-      yBot -= (maxDb/2 + Math.max(2.5, maxDb)); // Subir para la sig capa libre de 2.5cm o db
+      yBot -= (maxDb/2 + Math.max(2.5, maxDb)); 
     });
 
     let d_real = As_total > 0 ? sum_d / As_total : 0;
 
-    // Lineas de cota
+    // Lineas de cota (CORREGIDO)
     if(d_real > 0) {
+      // Coordenada X para la cota vertical, más alejada de la viga
+      const dimX = b + 7; 
+      
       html += `
-        <line x1="${b+5}" y1="0" x2="${b+15}" y2="0" stroke="var(--text)" stroke-width="0.5"/>
-        <line x1="${b+5}" y1="${d_real}" x2="${b+15}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5" stroke-dasharray="2 1"/>
-        <line x1="${b+10}" y1="0" x2="${b+10}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5"/>
-        <text x="${b+14}" y="${d_real/2}" fill="var(--copper)" font-family="Share Tech Mono" font-size="8" transform="rotate(-90 ${b+14} ${d_real/2})">d = ${d_real.toFixed(1)}</text>
+        <line x1="${b+2}" y1="0" x2="${dimX+5}" y2="0" stroke="var(--border)" stroke-width="0.5"/>
+        
+        <line x1="${b+2}" y1="${d_real}" x2="${dimX+5}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5" stroke-dasharray="3 2"/>
+        
+        <line x1="${dimX}" y1="0" x2="${dimX}" y2="${d_real}" stroke="var(--copper)" stroke-width="0.5"/>
+        
+        <line x1="${dimX-3}" y1="3" x2="${dimX+3}" y2="-3" stroke="var(--copper)" stroke-width="0.5"/>
+        <line x1="${dimX-3}" y1="${d_real+3}" x2="${dimX+3}" y2="${d_real-3}" stroke="var(--copper)" stroke-width="0.5"/>
+        
+        <text x="${dimX + 2}" y="${d_real/2}" fill="var(--copper)" font-family="Share Tech Mono" font-size="4" dominant-baseline="middle">d = ${d_real.toFixed(1)} cm</text>
       `;
     }
     
     svg.innerHTML = html;
-    return {As_total, As_prime_total, d_real, d_t, d_prime};
+    return {As_total, As_base, As_ref, As_prime, d_real, d_t, d_prime};
   }
 
   // EVENTOS PARA ACTUALIZAR EN TIEMPO REAL
-  ['fc','fy','b','h','rec','estribo'].forEach(id => {
+  ['fc','fy','b','h','rec','estribo','mont-qty-top','mont-qty-bot','mont-diam'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderSVG);
   });
   window.addEventListener('DOMContentLoaded', () => {
-    // Añadir valores por defecto
-    addBar('top'); addBar('bot');
+    // Inicializar vacío de refuerzo, solo cajón
+    updateLists();
+    renderSVG();
   });
 
   // RUTINA DE CÁLCULO PRINCIPAL
@@ -380,26 +407,25 @@
 
     const geom = renderSVG();
     const As = geom.As_total;
-    const As_prime = geom.As_prime_total;
+    const As_prime = geom.As_prime;
     const d = geom.d_real;
     const dt = geom.d_t;
     const dp = geom.d_prime;
 
-    if(As === 0) { alert("Debe agregar acero principal a tracción."); return; }
+    if(As === 0) { alert("Debe existir armadura de tracción."); return; }
 
-    // Acero Mínimo
     const As_min = Math.max(14/fy, 0.8*Math.sqrt(fc)/fy) * b * d;
     
-    // Verificación Acero de Montaje > As_min
+    // Alerta Didáctica: ¿El cajón base cubre el As_min?
     const alertMontaje = document.getElementById('alert-montaje');
-    if(As_prime < As_min) {
+    if(geom.As_base < As_min) {
       alertMontaje.style.display = 'block';
-      alertMontaje.textContent = `⚠ El acero de montaje (${As_prime.toFixed(2)} cm²) es menor al mínimo normativo (${As_min.toFixed(2)} cm²).`;
+      alertMontaje.innerHTML = `ℹ️ El cajón base inferior (<strong>${geom.As_base.toFixed(2)} cm²</strong>) no cubre el Acero Mínimo (<strong>${As_min.toFixed(2)} cm²</strong>). Necesitas añadir refuerzo.`;
     } else {
       alertMontaje.style.display = 'none';
     }
 
-    // BISECCIÓN PARA ENCONTRAR EJE NEUTRO 'c'
+    // BISECCIÓN EJE NEUTRO 'c'
     let beta1 = fc > 280 ? Math.max(0.65, 0.85 - 0.05 * (fc - 280) / 70) : 0.85;
     let c_min = 0.001, c_max = h;
     let c = 0, a, Cc, Cs, T, es_prime, fs_prime, es;
@@ -412,23 +438,20 @@
       es_prime = 0.003 * (c - dp) / c;
       fs_prime = es_prime * Es;
       if(fs_prime > fy) fs_prime = fy;
-      if(fs_prime < -fy) fs_prime = -fy; // si montaje entra en tracción
+      if(fs_prime < -fy) fs_prime = -fy; 
       
-      Cs = As_prime * (fs_prime - 0.85 * fc); // restamos el hueco de hormigón
+      Cs = As_prime * (fs_prime - 0.85 * fc); 
       
       es = 0.003 * (d - c) / c;
       let fs = es * Es;
       if(fs > fy) fs = fy;
       
       T = As * fs;
-      
-      if((Cc + Cs) > T) c_max = c; // c es muy grande
-      else c_min = c; // c es muy pequeño
+      if((Cc + Cs) > T) c_max = c; else c_min = c;
     }
 
     let et = 0.003 * (dt - c) / c;
     
-    // Factor de reducción ACI 318
     let phi = 0.90;
     let estado = "DÚCTIL (Controlado por Tracción)";
     if(et < 0.005) {
@@ -442,7 +465,6 @@
       }
     }
 
-    // Acero Máximo (Límite Dúctil εt = 0.004)
     let c_max_ductil = dt * 0.003 / (0.003 + 0.004);
     let a_max_ductil = beta1 * c_max_ductil;
     let Cc_max = 0.85 * fc * a_max_ductil * b;
@@ -451,11 +473,9 @@
     let Cs_max = As_prime * (fs_prime_max - 0.85 * fc);
     let As_max = (Cc_max + Cs_max) / fy;
 
-    // Momento Nominal
-    let Mn = (Cc * (d - a/2) + Cs * (d - dp)) / 100000; // ton-m
+    let Mn = (Cc * (d - a/2) + Cs * (d - dp)) / 100000; 
     let phiMn = phi * Mn;
 
-    // IMPRIMIR RESULTADOS
     document.getElementById('res-phimn').textContent = phiMn.toFixed(3);
     document.getElementById('res-phi').textContent = phi.toFixed(3);
     document.getElementById('res-d').textContent = d.toFixed(2);
@@ -463,8 +483,11 @@
     document.getElementById('res-c').textContent = c.toFixed(2);
     document.getElementById('res-et').textContent = et.toFixed(4);
 
+    document.getElementById('mem-as-prime').textContent = geom.As_prime.toFixed(2) + " cm²";
+    document.getElementById('mem-as-base').textContent = geom.As_base.toFixed(2) + " cm²";
+    document.getElementById('mem-as-ref').textContent = geom.As_ref.toFixed(2) + " cm²";
     document.getElementById('mem-as').textContent = As.toFixed(2) + " cm²";
-    document.getElementById('mem-as-prime').textContent = As_prime.toFixed(2) + " cm²";
+    
     document.getElementById('mem-asmin').textContent = As_min.toFixed(2) + " cm²";
     document.getElementById('mem-asmax').textContent = As_max.toFixed(2) + " cm²";
     
@@ -472,8 +495,6 @@
     document.getElementById('mem-es').textContent = es.toFixed(5);
     document.getElementById('mem-es-prime').textContent = es_prime.toFixed(5);
     document.getElementById('mem-fs-prime').textContent = fs_prime.toFixed(0) + " kg/cm²";
-    document.getElementById('mem-dt').textContent = dt.toFixed(2) + " cm";
-    document.getElementById('mem-et-calc').textContent = et.toFixed(5);
     
     const estDOM = document.getElementById('mem-estado');
     estDOM.textContent = estado;
@@ -484,19 +505,12 @@
     dibujarCurvaDinamica(fc, fy, b, d, dt, dp, As_prime, beta1, As_max, As, phiMn);
   }
 
-  // GRAFICA TEÓRICA MEJORADA CON BISECCIÓN
   function dibujarCurvaDinamica(fc, fy, b, d, dt, dp, As_prime, beta1, As_max, As_user, phiMn_user) {
     const Es = 2000000;
-    let PuntosAs = [];
-    let PuntosMn = [];
+    let datosCurva = [];
     
-    // Variamos As desde 0.5 cm2 hasta 1.5 * As_max
     for(let area = 0.5; area <= As_max * 1.5; area += 0.5) {
-      PuntosAs.push(area.toFixed(1));
-      
-      // Bisección para este As en particular
-      let c_m = 0.001, c_M = 200;
-      let c_i = 0, a_i, Cc_i, Cs_i, T_i, es_i, et_i, phi_i;
+      let c_m = 0.001, c_M = 200, c_i = 0, a_i, Cc_i, Cs_i, T_i, es_i, et_i, phi_i;
       
       for(let j=0; j<50; j++) {
         c_i = (c_m + c_M) / 2;
@@ -523,27 +537,27 @@
       }
       
       let Mn_i = (Cc_i * (d - a_i/2) + Cs_i * (d - dp)) / 100000;
-      PuntosMn.push((phi_i * Mn_i).toFixed(3));
+      datosCurva.push({ x: area, y: phi_i * Mn_i });
     }
 
     if(chartInstance) chartInstance.destroy();
     const ctx = document.getElementById('grafica').getContext('2d');
     
     chartInstance = new Chart(ctx, {
-      type: 'line',
+      type: 'line', 
       data: {
-        labels: PuntosAs,
         datasets: [{
           label: 'Curva Teórica φMn',
-          data: PuntosMn,
+          data: datosCurva,
           borderColor: '#228B22',
           borderWidth: 2,
           pointRadius: 0,
-          tension: 0.2
+          tension: 0.2,
+          type: 'line'
         },
         {
           label: 'Tu Diseño Actual',
-          data: [{x: As_user.toFixed(1), y: phiMn_user.toFixed(3)}],
+          data: [{ x: As_user, y: phiMn_user }], 
           backgroundColor: '#B87333',
           borderColor: '#FFF',
           pointRadius: 7,
@@ -553,8 +567,15 @@
       options: {
         responsive: true,
         scales: {
-          x: { title: { display: true, text: 'Área Acero Principal As (cm²)', color:'#8b9b96' }, grid:{color:'#2a3b36'} },
-          y: { title: { display: true, text: 'Momento φMn (ton·m)', color:'#8b9b96' }, grid:{color:'#2a3b36'} }
+          x: { 
+            type: 'linear', 
+            title: { display: true, text: 'Área Acero TOTAL Tracción (cm²)', color:'#8b9b96' }, 
+            grid:{color:'#2a3b36'} 
+          },
+          y: { 
+            title: { display: true, text: 'Momento φMn (ton·m)', color:'#8b9b96' }, 
+            grid:{color:'#2a3b36'} 
+          }
         },
         plugins: { legend: { labels: { color: '#e8eaf0', font:{family:'Share Tech Mono'} } } }
       }
